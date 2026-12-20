@@ -1,0 +1,32 @@
+
+
+name: Dart
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Install dependencies
+        working-directory: project
+        run: flutter pub get
+
+      - name: Analyze project source
+        working-directory: project
+        run: flutter analyze
+
+      - name: Run tests
+        working-directory: project
+        run: flutter test
